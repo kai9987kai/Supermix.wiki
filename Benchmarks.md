@@ -10,4 +10,4 @@
 
 
 
-<img width="600" height="600" alt="benchmark_all_models_common_graph (1)" src="https://github.com/user-attachments/assets/12710ab6-c737-4340-8502-4c098ecc2ebf" />
+<img width="750" height="600" alt="benchmark_all_models_common_graph (1)" src="https://github.com/user-attachments/assets/12710ab6-c737-4340-8502-4c098ecc2ebf" />
