@@ -1,241 +1,271 @@
 # Supermix_29
 
-Supermix_29 is a mixed research and packaging workspace for local AI experiments. It combines:
+Supermix_29 is the working monorepo for the current Supermix / ChampionNet / Omni Collective line.
 
-- Supermix / ChampionNet model research assets
-- Qwen-based LoRA training pipelines
-- a packaged local Python chat runtime
-- a Windows desktop chat app build pipeline
-- a browser-only metadata chat for GitHub Pages
+This repository combines:
 
-This repository is not source-only. It also contains datasets, training artifacts, logs, packaged outputs, and installer files.
+- local-first chat and multimodal runtime code
+- experimental training and continuation pipelines
+- desktop EXE and installer packaging
+- benchmark tooling and graph generation
+- published-model export helpers
+- bundled datasets and generated research artifacts
 
-## Naming note
+It is intentionally a mixed workspace, not a minimal source-only model repo.
 
-The local folder and `origin` remote use `Supermix_27`, while some branches, documents, and artifact names refer to `Supermix_28` or `Supermix_29`. Treat those as experiment-line and snapshot names inside the same evolving project.
+## Current status
 
-## Repository layout
+As of March 29, 2026:
 
-```text
-.
-|-- source/                Main development workspace
-|-- runtime_python/        Packaged local inference runtime
-|-- web_static/            Browser-only metadata chat assets
-|-- installer/             Inno Setup assets
-|-- artifacts/             Training outputs, adapters, checkpoints
-|-- datasets/              Training data inputs
-|-- dist/                  Built desktop outputs
-|-- build/                 Build staging/output
-|-- assets/                Branding and packaging assets
-|-- ARCHITECTURE.md        Architecture notes
-|-- MODEL_CARD_V28.md      Model card for the v28 line
-`-- README.md
-```
+- the latest finished omni checkpoint in this repo is `omni_collective_v4`
+- the latest packaged desktop release is `studio-desktop-20260329-omni-v4-allmodels`
+- the installer bundle currently includes `23` zipped model artifacts from the local model-pack directory used by the desktop build
+- a `v5` continuation path exists in `source/` and is currently an in-progress local experiment, not a finished released model
 
-## Main entrypoints
+## What is in this repo
 
-Use `runtime_python/` if you want the fastest way to run the packaged local runtime.
+- `source/`
+  - active development workspace
+  - training scripts, model definitions, dataset builders, benchmark runners, desktop packaging helpers
+- `runtime_python/`
+  - packaged local runtime path
+  - simpler run path than the full `source/` workspace
+- `datasets/`
+  - conversation, coding, reasoning, science, and related local training inputs
+- `output/`
+  - generated artifacts, benchmark graphs, summaries, logs, Hugging Face upload folders
+- `installer/`
+  - Inno Setup definitions for the desktop app
+- `dist/`
+  - built EXEs and installer outputs
+- `web_static/`
+  - lightweight browser-only metadata bundle
 
-Use `source/` if you want the current development scripts for training, chat app work, desktop packaging, and training-monitor automation.
+## Main capabilities
 
-Key files:
-
-- `source/qwen_supermix_pipeline.py`: main Qwen training pipeline
-- `source/qwen_chat_web_app.py`: current local web chat app
-- `source/qwen_chat_desktop_app.py`: desktop app entrypoint used by PyInstaller
-- `source/training_monitor_gui.py`: GUI monitor for active training runs
-- `runtime_python/chat_web_app.py`: packaged runtime web app
-- `web_static/index.html`: browser-only metadata chat UI
-
-## Prerequisites
-
-Runtime dependencies:
-
-```bash
-python -m pip install -r runtime_python/requirements_runtime_interface.txt
-```
-
-Training and build dependencies:
-
-```bash
-python -m pip install -r source/requirements_train_build.txt
-```
-
-Typical extras for desktop packaging:
-
-```bash
-python -m pip install pywebview pillow pyinstaller
-```
-
-Notes:
-
-- Windows is the primary platform for the desktop and training-automation workflows.
-- The Qwen pipelines expect a local or cached `Qwen/Qwen2.5-0.5B-Instruct` base model unless you override the default.
-- Optional accelerators include CUDA and DirectML, with fallback to CPU.
+- multimodel desktop app with model selector, Auto routing, collective mode, and agent mode
+- local chat, image-prompt, math, science-image, and omni-fusion model families
+- native-image experimental checkpoints
+- training pipelines for frontier, omni, lite, and specialist model lines
+- benchmark sweeps across common text benchmarks
+- export and publishing workflows for GitHub releases and Hugging Face model/dataset repos
 
 ## Quick start
 
-### Run the packaged local runtime
+### Run the packaged runtime
 
 ```bash
 python runtime_python/chat_web_app.py
 ```
 
-Windows launchers are also included:
+Windows launchers:
 
 ```bat
 runtime_python\launch_chat_web_supermix.bat
 runtime_python\launch_chat_terminal_supermix.bat
 ```
 
-This path is the best fit if you want to run the packaged checkpoint and metadata bundle without using the full development workspace.
-
-### Run the current source web app
+### Run the active source app
 
 ```bash
-python source/qwen_chat_web_app.py
+python source/chat_web_app.py
 ```
 
-Use this path when you want the current development version that works with the latest adapter artifacts and desktop packaging flow.
-
-### Run the browser-only metadata chat
-
-Open `web_static/index.html` in a browser and load:
-
-```text
-web_static/chat_model_meta_supermix_v27_500k.browser.json
-```
-
-Important limitation: this is metadata-driven browser chat, not full PyTorch inference in the browser.
-
-## Training workflows
-
-The current training scripts are centered on `source/qwen_supermix_pipeline.py` and the v28 recipe family.
-
-### Smoke run
-
-```powershell
-powershell -ExecutionPolicy Bypass -File run_train_qwen_supermix_v28_smoke.ps1
-```
-
-This writes a short validation run under:
-
-```text
-artifacts\qwen_supermix_enhanced_v28_improvements_smoke
-```
-
-### Full auto-resume run
-
-The repo includes a Windows launcher that starts the latest full recipe and reattaches to the newest checkpoint when possible:
-
-```bat
-launch_train_qwen_supermix_v26_full.bat
-```
-
-Equivalent direct command:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File source\auto_resume_supermix_training.ps1
-```
-
-By default this targets:
-
-```text
-artifacts\qwen_supermix_enhanced_v28_clean_eval_robust_ipo
-```
-
-and warm-starts from:
-
-```text
-artifacts\qwen_supermix_enhanced_v26_full
-```
-
-### Training monitor
-
-Start the monitor GUI with:
-
-```bat
-source\launch_training_monitor_gui.bat
-```
-
-or:
+### Run the desktop multimodel app from source
 
 ```bash
-python source/training_monitor_gui.py --root .
+python source/supermix_multimodel_desktop_app.py
 ```
 
-The monitor parses run logs, reports stage progress, and surfaces runtime/device details for active training jobs.
+### Run the browser-only static bundle
 
-### Register auto-resume at login
-
-```powershell
-powershell -ExecutionPolicy Bypass -File source\register_supermix_auto_resume_task.ps1
-```
-
-This tries to create a scheduled task and falls back to an `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` entry when scheduled tasks are unavailable.
-
-## Desktop packaging
-
-Build the desktop application:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File build_qwen_chat_desktop_exe.ps1
-```
-
-Expected output:
+Open:
 
 ```text
-dist\SupermixQwenDesktop\SupermixQwenDesktop.exe
+web_static/index.html
 ```
 
-The build script generates branding, resolves the latest adapter artifact automatically, stages a desktop bundle, and packages the app with PyInstaller.
+## Current desktop release
 
-Build the installer:
+Latest release published from this repo:
 
-```powershell
-powershell -ExecutionPolicy Bypass -File build_qwen_chat_desktop_installer.ps1
-```
+- Release page:
+  - `https://github.com/kai9987kai/Supermix_29/releases/tag/studio-desktop-20260329-omni-v4-allmodels`
+- Installer:
+  - `https://github.com/kai9987kai/Supermix_29/releases/download/studio-desktop-20260329-omni-v4-allmodels/SupermixStudioDesktopSetup.exe`
+- EXE:
+  - `https://github.com/kai9987kai/Supermix_29/releases/download/studio-desktop-20260329-omni-v4-allmodels/SupermixStudioDesktop.exe`
 
-Expected output:
+Local build outputs:
 
-```text
-dist\installer\
-```
+- `dist/SupermixStudioDesktop/SupermixStudioDesktop.exe`
+- `dist/installer/SupermixStudioDesktopSetup.exe`
+- `dist/installer/SupermixStudioDesktopReleaseSHA256.txt`
 
-The installer flow requires Inno Setup 6. If `iscc.exe` is not available, install it with:
+## Model families in the workspace
 
-```powershell
-winget install --id JRSoftware.InnoSetup -e --accept-package-agreements --accept-source-agreements
-```
+The repo contains code and artifacts for several model lines:
 
-## Tests
+- Qwen adapter line
+  - `v28`
+  - `v30`
+- Champion / frontier line
+  - `v31`
+  - `v32`
+  - `v33`
+  - `v34`
+  - `v35`
+  - `v39`
+- native-image line
+  - `v36`
+  - `v37`
+  - `v38`
+- omni-collective line
+  - `v1`
+  - `v2`
+  - `v3`
+  - `v4`
+- specialist lines
+  - `math_equation_micro_v1`
+  - `science_image_recognition_micro_v1`
 
-This repo includes direct-run smoke and regression tests for the chat app, training pipeline, monitor, and expert variants.
+## Latest finished omni model
 
-Examples:
+The latest finished omni checkpoint in this repo is `omni_collective_v4`.
 
-```bash
-python test_qwen_chat_web_app.py
-python test_training_monitor_gui.py
-python test_training_resume_automation.py
-```
+Key details from [`output/supermix_omni_collective_v4_frontier_20260329/omni_collective_v4_frontier_summary.json`](output/supermix_omni_collective_v4_frontier_20260329/omni_collective_v4_frontier_summary.json):
 
-Additional experiment-specific tests live both at the repository root and under `source/`.
+- parameter count: `19,032,281`
+- stage-1 rows: `8,589`
+- stage-2 rows: `9,447`
+- final stage-2 weighted validation score: `0.5176`
+- final stage-2 validation:
+  - intent: `0.8195`
+  - response: `0.1402`
+  - vision: `0.9020`
+  - domain: `0.7765`
 
-## Important docs
+Local packaged artifact:
 
-- `ARCHITECTURE.md`
-- `MODEL_CARD_V28.md`
-- `source/CHAT_FINETUNE.md`
-- `source/RESEARCH_UPGRADES.md`
+- [`output/supermix_omni_collective_v4_frontier_20260329.zip`](output/supermix_omni_collective_v4_frontier_20260329.zip)
 
-## Limitations and repo shape
+## Hugging Face models
 
-- This repo contains generated artifacts and logs alongside source code.
-- Naming is mixed across `Supermix_27`, `Supermix_28`, and `Supermix_29`.
-- The browser build is metadata-only and does not run the full model in-browser.
-- Desktop packaging and training automation are Windows-first.
-- Some flows assume a locally available base model and local Python environment.
+Public model repos already published from this workspace:
+
+- `Kai9987kai/supermix-v33-frontier`
+- `Kai9987kai/supermix-omni-collective-v1`
+- `Kai9987kai/supermix-v38-native-image-xlite-fp16`
+- `Kai9987kai/supermix-v39-frontier-reasoning-plus`
+- `Kai9987kai/supermix-omni-collective-v2-frontier`
+- `Kai9987kai/supermix-math-equation-micro-v1`
+- `Kai9987kai/supermix-omni-collective-v4-frontier`
+
+## Hugging Face datasets
+
+Public dataset repos already published from this workspace:
+
+- `Kai9987kai/supermix-conversation-datasets`
+- `Kai9987kai/supermix-science-vision-dataset`
+
+## Benchmarks
+
+The current local multibench comparison bundle is:
+
+- [`output/pdf/benchmark_local_all_models_multibench_20260329.pdf`](output/pdf/benchmark_local_all_models_multibench_20260329.pdf)
+- [`output/benchmark_local_all_models_multibench_20260329.json`](output/benchmark_local_all_models_multibench_20260329.json)
+- [`output/benchmark_local_all_models_multibench_20260329.csv`](output/benchmark_local_all_models_multibench_20260329.csv)
+
+The current graph covers `20` benchmarked local model entries and keeps specialist-only models labeled separately when the common text suite is not the right evaluation fit.
+
+Representative current common-benchmark leaders from the local graph JSON:
+
+- `v33_final`: `0.1867`
+- `v39_final`: `0.1800`
+- `omni_collective_v1`: `0.1633`
+- `v34_final`: `0.1600`
+- `v36_native`: `0.1533`
+- `v35_final`: `0.1533`
+- `omni_collective_v4`: `0.0900`
+
+## Training entry points
+
+Representative training and continuation scripts:
+
+- `source/train_omni_collective_v2.py`
+- `source/train_omni_collective_v3.py`
+- `source/train_omni_collective_v4.py`
+- `source/train_omni_collective_v5.py`
+- `source/train_math_equation_model.py`
+- `source/train_image_recognition_model.py`
+- `source/build_reasoning_benchmix_v39.py`
+- `source/benchmark_all_models_common.py`
+
+If you want the active experimental path, start in `source/`.
+
+## Desktop build entry points
+
+Primary desktop build helpers:
+
+- `source/build_supermix_studio_desktop_exe.ps1`
+- `source/build_supermix_studio_desktop_installer.ps1`
+- `SupermixStudioDesktop.spec`
+- `installer/SupermixStudioDesktop.iss`
+
+The current bundled-model manifest is:
+
+- [`output/supermix_studio_bundled_models_manifest.json`](output/supermix_studio_bundled_models_manifest.json)
+
+## Research and experiment notes
+
+This repo is a living experiment workspace. It contains finished artifacts, release-ready packaging, and in-progress work at the same time.
+
+That means you will see mixed generations such as:
+
+- `v28`
+- `v30`
+- `v33`
+- `v34`
+- `v35`
+- `v36`
+- `v37`
+- `v38`
+- `v39`
+- `omni_collective_v1` through `omni_collective_v5`
+
+That is expected.
+
+## Recommended starting points
+
+If you want to:
+
+- run a packaged local system
+  - use `runtime_python/`
+- work on the active multimodel app
+  - use `source/supermix_multimodel_web_app.py`
+  - use `source/supermix_multimodel_desktop_app.py`
+- work on training
+  - start in `source/`
+- inspect the current benchmark outputs
+  - use `output/benchmark_local_all_models_multibench_20260329.*`
+- build a Windows installer
+  - use the PowerShell build scripts in `source/` plus `installer/`
+
+## Platform notes
+
+- Windows is the main desktop packaging target
+- the repo includes PyInstaller specs, PowerShell build scripts, and Inno Setup definitions
+- some training flows were designed around cloud GPU workflows, but the repo also supports local CPU experimentation
+
+## Security note
+
+Do not commit or publish browser-session dumps, cookies, temporary automation state, or live access tokens.
+
+Relevant policy docs:
+
+- `SECURITY.md`
+- `CONTRIBUTING.md`
+- `CODE_OF_CONDUCT.md`
 
 ## License
 
