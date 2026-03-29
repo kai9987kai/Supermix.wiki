@@ -1,11 +1,9 @@
 
 # Benchmarks (NOT ALL MODELS ARE BENCHMARKED YET)
-<img width="706" height="542" alt="image" src="https://github.com/user-attachments/assets/1c47bd5a-9236-4ba9-a9aa-24311ef59298" />
+<img width="695" height="545" alt="image" src="https://github.com/user-attachments/assets/5b2337ae-e88b-4cf2-bbb1-9246ee5c0f14" />
 
 
-
-<img width="677" height="443" alt="image" src="https://github.com/user-attachments/assets/0a1e5a4a-75ef-4572-87ad-d717d4fe6cd0" />
-
+<img width="677" height="529" alt="image" src="https://github.com/user-attachments/assets/eb557f5e-8663-47ed-a1f9-f14bf99b79c8" />
 
 
 
