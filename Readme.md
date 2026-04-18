@@ -1,6 +1,6 @@
-# Supermix_29
+# Supermix
 
-Supermix_29 is the working monorepo for the current Supermix / ChampionNet / Omni Collective line.
+Supermix is the working monorepo for the current Supermix / ChampionNet / Omni Collective line.
 
 This repository combines:
 
